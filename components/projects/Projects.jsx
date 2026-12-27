@@ -8,7 +8,7 @@ export default function Projects() {
     <section id="projects" aria-labelledby="projects-title" className={styles.section}>
       <div className={styles.layout}>
         <h2 id="projects-title" className={styles.title}>Projects</h2>
-        <p className={styles.intro}>Websites I worked on with Veltio.</p>
+        <p className={styles.intro}>Websites I’ve worked on, including projects with Veltio.</p>
 
         <ul className={styles.grid}>
           {projects.map(({ name, url, description, screenshot, preview }) => {

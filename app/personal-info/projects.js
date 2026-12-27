@@ -55,10 +55,9 @@ export const projects = [
   },
   {
     name: "Dr. Julia Grundy",
-    url: "https://moccasin-magpie-490158.hostingersite.com/",
-    description: "Chiropractic care, movement classes, and wellness programs.",
+    url: "https://drjuliagrundy.ca/",
+    description: "Chiropractic care for pregnancy, postpartum recovery, and families.",
     screenshot: "dr-julia",
-    preview: true,
   },
   {
     name: "Veltio Waterproofing",
@@ -74,7 +73,9 @@ export const projects = [
     screenshot: "vacuum-specialists",
   },
   {
-    name: "Bespoke",
-    description: "Public preview unavailable.",
+    name: "Jack Sorrin",
+    url: "https://www.jacksorrin.com/",
+    description: "Home of the Between Worlds podcast, newsletter, and speaking information.",
+    screenshot: "jack-sorrin",
   },
 ];
