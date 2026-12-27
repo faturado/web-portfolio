@@ -1,3 +1,5 @@
+import harvestScreenshot from "@/public/images/Harvest-Assistant.png";
+
 export const projectsInfo = {
   title: "Projects",
   projects: [
@@ -5,12 +7,14 @@ export const projectsInfo = {
       id: 1,
       name: "Harvest Assistant",
       description:
-        "Harvest Assistant is an application designed to bridge the gap between farmers and agricultural workers, facilitating efficient communication and job management.",
-      image: "/images/harvest-assistant.png", // Add your screenshot here
-      technologies: ["Next.JS", "React", "MongoDB", "Express.JS"], // Add the tech stack used
-      githubLink: "#", // Add your GitHub link
-      liveLink: "#", // Add your live demo link
+        "Harvest Assistant helps farmers and agricultural workers coordinate farm jobs and communicate about the work.",
+      workflow: [
+        "Farmers and agricultural workers connect.",
+        "They communicate about the work that needs to be done.",
+        "They coordinate and manage farm jobs.",
+      ],
+      image: harvestScreenshot,
+      technologies: ["Next.js", "React", "MongoDB", "Express.js"],
     },
-    // Add more projects here
   ],
 };

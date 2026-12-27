@@ -1,61 +1,23 @@
-"use client";
-import React from "react";
-import { Github, Mail, Linkedin } from "lucide-react";
-import {
-  heroGreetings,
-  personalInfo,
-} from "../app/personal-info/personal-info";
-import { socialLinks, footerInfo } from "@/app/personal-info/links";
+import { ArrowDown } from "lucide-react";
+import { personalInfo } from "@/app/personal-info/personal-info";
 import ConstellationStars from "@/components/star/constellation-star";
 
-const Hero = () => {
-  // Icon mapping
-  const iconMap = {
-    Github: Github,
-    Mail: Mail,
-    Linkedin: Linkedin,
-  };
-
+export default function Hero() {
   return (
-    <div className="w-screen h-screen relative flex items-center justify-center overflow-hidden">
-      {/* Interactive Constellation Background */}
+    <section id="home" aria-labelledby="hero-title" className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 pb-12 pt-28">
       <ConstellationStars starCount={80} />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center justify-center">
-        <h1 className="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
-          {heroGreetings.greeting}
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
+        <h1 id="hero-title" className="text-4xl font-bold text-white drop-shadow-lg sm:text-5xl md:text-7xl">
+          {personalInfo.name}
         </h1>
-        <p className="text-xl md:text-2xl text-white/80 mb-8 drop-shadow-md">
-          {heroGreetings.subtitle}
+        <p className="mb-8 mt-4 text-xl text-white/80 drop-shadow-md md:text-2xl">
+          {personalInfo.title}
         </p>
-
-        {/* Social Links */}
-        <div className="flex space-x-6 mb-6">
-          {Object.entries(socialLinks).map(([key, link]) => {
-            const IconComponent = iconMap[link.icon];
-            return (
-              <a
-                key={key}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-red-500 transition-colors drop-shadow-md"
-                aria-label={link.label}
-              >
-                <IconComponent className="w-8 h-8" />
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Copyright */}
-        <p className="text-gray-400 text-sm drop-shadow-md">
-          {footerInfo.copyright}
-        </p>
+        <a href="/#projects" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-red-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-red-600">
+          View my work <ArrowDown size={18} aria-hidden="true" />
+        </a>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}

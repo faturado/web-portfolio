@@ -1,157 +1,71 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { personalInfo } from "../../app/personal-info/personal-info";
+import { useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { personalInfo } from "@/app/personal-info/personal-info";
 
-const Header = () => {
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const [isSticky, setIsSticky] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-  const [activeSection, setActiveSection] = useState(0);
+const navigation = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
 
-  useEffect(() => {
-    // Set client flag to true after hydration
-    setIsClient(true);
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef(null);
+  const MenuIcon = menuOpen ? X : Menu;
 
-    const handleScroll = () => {
-      const heroHeight = window.innerHeight;
-      const scrollY = window.scrollY;
-      const headerHeight = 64;
-
-      // Header becomes sticky when its current position would be at the top of viewport
-      const stickyThreshold = heroHeight + 20;
-
-      // Calculate which section is currently in view
-      const currentSection = Math.round(scrollY / heroHeight);
-      setActiveSection(currentSection);
-
-      setScrollPosition(scrollY);
-      setIsSticky(scrollY > stickyThreshold);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Navigation functions
-  const scrollToSection = (sectionIndex) => {
-    const viewportHeight = window.innerHeight;
-    const targetScrollPosition = viewportHeight * sectionIndex;
-
-    window.scrollTo({
-      top: targetScrollPosition,
-      behavior: "smooth",
-    });
-  };
-
-  const scrollToHome = () => scrollToSection(0); // Hero section
-  const scrollToAbout = () => scrollToSection(1); // About section
-  const scrollToProjects = () => scrollToSection(2); // Projects section
-  const scrollToExperience = () => scrollToSection(3); // Experience section
-  const scrollToContacts = () => scrollToSection(4); // Contacts section
-
-  // Helper function to get button classes
-  const getButtonClasses = (sectionIndex) => {
-    const baseClasses = "text-sm transition-colors";
-    const isActive = activeSection === sectionIndex;
-
-    if (isActive) {
-      return `${baseClasses} text-red-500`;
+  function closeOnEscape(event) {
+    if (event.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      menuToggle.current?.focus();
     }
-    return `${baseClasses} text-white hover:text-red-500`;
-  };
-
-  // Calculate position only on client side - push it down so it's not visible in hero
-  const heroHeight = isClient ? window.innerHeight : 0;
-  const headerPosition = heroHeight + 20; // Push it 20px below the viewport
-
-  // Don't render until client-side hydration is complete
-  if (!isClient) {
-    return (
-      <div
-        className="w-screen h-16 flex items-center justify-between px-6 shadow-xl z-50 absolute"
-        style={{
-          backgroundColor: "var(--background-header)",
-          top: "100vh", // Safe default for SSR - below viewport
-        }}
-      >
-        {/* Left side - Initial with gradient */}
-        <div className="font-bold text-lg bg-gradient-to-r from-[#c31432] to-[#240b36] bg-clip-text text-transparent">
-          {personalInfo.initial}
-        </div>
-
-        {/* Right side - Navigation */}
-        <nav className="flex space-x-8">
-          <button
-            onClick={scrollToHome}
-            className="text-white text-sm hover:text-red-500 transition-colors"
-          >
-            HOME
-          </button>
-          <button
-            onClick={scrollToAbout}
-            className="text-white text-sm hover:text-red-500 transition-colors"
-          >
-            ABOUT
-          </button>
-          <button
-            onClick={scrollToProjects}
-            className="text-white text-sm hover:text-red-500 transition-colors"
-          >
-            PROJECTS
-          </button>
-          <button
-            onClick={scrollToExperience}
-            className="text-white text-sm hover:text-red-500 transition-colors"
-          >
-            EXPERIENCE
-          </button>
-          <button
-            onClick={scrollToContacts}
-            className="text-white text-sm hover:text-red-500 transition-colors"
-          >
-            CONTACTS
-          </button>
-        </nav>
-      </div>
-    );
   }
 
   return (
-    <div
-      className={`w-screen h-16 flex items-center justify-between px-6 shadow-xl z-50 ${
-        isSticky ? "fixed top-0" : "absolute"
-      }`}
-      style={{
-        backgroundColor: "var(--background-header)",
-        top: isSticky ? 0 : `${headerPosition}px`,
-      }}
+    <header
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-neutral-950/95 text-white"
+      onKeyDown={closeOnEscape}
     >
-      {/* Left side - Initial with gradient */}
-      <div className="font-bold text-lg bg-gradient-to-r from-[#c31432] to-[#240b36] bg-clip-text text-transparent">
-        {personalInfo.initial}
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <a
+          href="#home"
+          aria-label={`${personalInfo.name}, home`}
+          onClick={() => setMenuOpen(false)}
+          className="text-lg font-bold text-red-400 hover:text-red-300"
+        >
+          {personalInfo.initial}
+        </a>
+        <button
+          ref={menuToggle}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="portfolio-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm hover:text-red-300 md:hidden"
+        >
+          <MenuIcon size={20} aria-hidden="true" />
+          Menu
+        </button>
+        <nav
+          id="portfolio-navigation"
+          aria-label="Portfolio"
+          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-white/10 bg-neutral-950 px-6 py-2 md:static md:flex md:flex-row md:gap-6 md:border-0 md:bg-transparent md:p-0`}
+        >
+          {navigation.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-11 items-center text-sm font-medium hover:text-red-300"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
-
-      {/* Right side - Navigation */}
-      <nav className="flex space-x-8">
-        <button onClick={scrollToHome} className={getButtonClasses(0)}>
-          HOME
-        </button>
-        <button onClick={scrollToAbout} className={getButtonClasses(1)}>
-          ABOUT
-        </button>
-        <button onClick={scrollToProjects} className={getButtonClasses(2)}>
-          PROJECTS
-        </button>
-        <button onClick={scrollToExperience} className={getButtonClasses(3)}>
-          EXPERIENCE
-        </button>
-        <button onClick={scrollToContacts} className={getButtonClasses(4)}>
-          CONTACTS
-        </button>
-      </nav>
-    </div>
+    </header>
   );
-};
-
-export default Header;
+}

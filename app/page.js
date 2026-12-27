@@ -1,29 +1,25 @@
-import React from "react";
 import HeroPage from "./hero-page/page";
 import AboutPage from "./about/page";
 import Header from "@/components/header/header";
 import Stars from "@/components/star/star";
 import ProjectsPage from "./projects/page";
 import ExperiencePage from "./experience/page";
+import Footer from "@/components/footer/Footer";
 
-const page = () => {
+export default function Home() {
   return (
-    <div className="overflow-x-hidden relative bg-black min-h-screen">
-      {/* Starry Background for entire page */}
+    <div className="relative min-h-screen overflow-x-clip bg-black">
       <Stars count={200} largeCount={50} />
-
-      {/* Content with higher z-index */}
       <div className="relative z-10">
         <Header />
-        <HeroPage />
-        <div className="relative">
+        <main>
+          <HeroPage />
           <AboutPage />
           <ProjectsPage />
           <ExperiencePage />
-        </div>
+        </main>
+        <Footer />
       </div>
     </div>
   );
-};
-
-export default page;
+}

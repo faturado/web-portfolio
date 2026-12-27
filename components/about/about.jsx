@@ -1,25 +1,27 @@
-import React from "react";
+import Image from "next/image";
 import { Icon } from "@iconify/react";
 import { aboutInfo } from "../../app/personal-info/about";
 
 const About = () => {
   return (
-    <div className="h-screen w-screen flex flex-col items-center justify-center px-6">
+    <section id="about" aria-labelledby="about-title" className="px-6 py-16 md:py-24">
       {/* Title moved down a bit from the top */}
-      <h2 className="text-5xl md:text-6xl font-bold text-white text-center mb-12 mt-30">
+      <h2 id="about-title" className="mb-10 text-center text-4xl font-bold text-white md:text-6xl">
         {aboutInfo.title}
         <span className="bg-red-500 h-2 w-16 block mt-2 mx-auto"></span>
       </h2>
 
       {/* Main content grid */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start flex-1">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         {/* Left side - Profile and Text */}
         <div className="flex flex-col items-center space-y-6">
           {/* Profile Image with gradient border */}
           <div className="w-64 h-64 rounded-full p-1 bg-gradient-to-r from-[#c31432] to-[#240b36]">
-            <img
+            <Image
               src={aboutInfo.profileImage}
-              alt="Profile"
+              alt="Billy Joe Menguito"
+              width={256}
+              height={256}
               className="w-full h-full rounded-full object-cover border-2 border-transparent"
             />
           </div>
@@ -34,7 +36,7 @@ const About = () => {
 
         {/* Right side - Tech Stack */}
         <div className="flex justify-center lg:justify-end">
-          <div className="grid grid-cols-3 gap-7 max-w-md mt-6">
+          <div className="grid w-full max-w-md grid-cols-2 gap-3 min-[360px]:grid-cols-3 sm:gap-5">
             {aboutInfo.techStack.map((tech) => (
               <div
                 key={tech.id}
@@ -59,7 +61,7 @@ const About = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

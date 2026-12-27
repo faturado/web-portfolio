@@ -1,6 +1,6 @@
 export const aboutInfo = {
   title: "About",
-  profileImage: "images/profile1.png",
+  profileImage: "/images/profile1.png",
   description:
     "I am a Computer Science graduate who is fully committed to becoming a great developer. I want to help make the world better through technology. I enjoy working with React and JavaScript, and I like building websites and apps that are easy to use. I always want to learn more and grow as a developer. I also like working with others and sharing ideas. In my free time, I enjoy playing video games, especially triple-A games and horror games.",
 

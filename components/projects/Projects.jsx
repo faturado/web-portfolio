@@ -1,60 +1,46 @@
-import React from "react";
-import { projectsInfo } from "../../app/personal-info/projects";
+import Image from "next/image";
+import { projectsInfo } from "@/app/personal-info/projects";
 
-const Projects = () => {
+export default function Projects() {
+  const [project] = projectsInfo.projects;
+
   return (
-    <div className="h-screen w-screen flex flex-col items-center justify-center px-6">
-      {/* Title with same styling as About */}
-      <h2 className="text-5xl md:text-6xl font-bold text-white text-center mb-12 mt-30">
+    <section id="projects" aria-labelledby="projects-title" className="px-6 py-16 md:py-24">
+      <h2 id="projects-title" className="mb-10 text-center text-4xl font-bold text-white md:text-6xl">
         {projectsInfo.title}
-        <span className="bg-red-500 h-2 w-16 block mt-2 mx-auto"></span>
+        <span className="mx-auto mt-2 block h-2 w-16 bg-red-500" />
       </h2>
 
-      {/* Projects content */}
-      <div className="max-w-7xl mx-auto flex-1 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center h-full">
-          {/* Left side - Project Image - Much Larger (2/3 width) */}
-          <div className="lg:col-span-2 flex justify-center lg:justify-start">
-            <div className="w-full">
-              <img
-                src={projectsInfo.projects[0].image}
-                alt={projectsInfo.projects[0].name}
-                className="w-full h-[500px] rounded-lg shadow-2xl border-2 border-gradient-to-r from-[#c31432] to-[#240b36] object-cover"
-              />
-            </div>
-          </div>
+      <article className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center">
+        <div className="rounded-xl border border-white/15 bg-neutral-950/90 p-5 text-white sm:p-7">
+          <h3 className="mb-3 text-3xl font-bold md:text-4xl">{project.name}</h3>
+          <p className="text-lg leading-relaxed text-white/85">{project.description}</p>
 
-          <div className="lg:col-span-1 flex flex-col space-y-6">
-            <div>
-              <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                {projectsInfo.projects[0].name}
-              </h3>
-              <p className="text-lg text-white leading-relaxed">
-                {projectsInfo.projects[0].description}
-              </p>
-            </div>
+          <h4 className="mb-2 mt-6 text-lg font-semibold">Farm job workflow</h4>
+          <ol className="list-decimal space-y-2 pl-6 leading-relaxed text-white/85">
+            {project.workflow.map((step) => <li key={step}>{step}</li>)}
+          </ol>
 
-            {/* Technologies used */}
-            <div>
-              <h4 className="text-xl font-semibold text-white mb-3">
-                Technologies Used:
-              </h4>
-              <div className="flex flex-wrap gap-3">
-                {projectsInfo.projects[0].technologies.map((tech, index) => (
-                  <span
-                    key={index}
-                    className="bg-black/40 border border-gradient-to-r from-[#c31432] to-[#240b36] rounded-lg px-4 py-2 text-white text-sm"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          <h4 className="mb-3 mt-6 text-lg font-semibold">Technologies used</h4>
+          <ul className="flex flex-wrap gap-2">
+            {project.technologies.map((tech) => (
+              <li key={tech} className="rounded-lg border border-white/25 px-3 py-1.5 text-sm">
+                {tech}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </div>
-  );
-};
 
-export default Projects;
+        <figure>
+          <Image
+            src={project.image}
+            alt="Harvest Assistant sign-in page with email and password fields"
+            sizes="(min-width: 1200px) 600px, (min-width: 1024px) 52vw, calc(100vw - 3rem)"
+            className="h-auto w-full rounded-xl border border-white/20"
+          />
+          <figcaption className="mt-2 text-sm text-gray-300">Harvest Assistant sign-in screen</figcaption>
+        </figure>
+      </article>
+    </section>
+  );
+}

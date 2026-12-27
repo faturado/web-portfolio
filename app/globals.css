@@ -240,3 +240,14 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* Keep section links clear of the fixed header. */
+html {
+  scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

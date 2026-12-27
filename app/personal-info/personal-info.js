@@ -1,7 +1,7 @@
 export const personalInfo = {
-  name: "Billy Joe",
+  name: "Billy Joe Menguito",
   initial: "BJ",
-  title: "Full Stack Developer",
+  title: "Full-stack web developer",
   description:
     "Creating digital experiences with modern technologies and clean design",
   email: "billy@example.com",
