@@ -138,25 +138,12 @@
   outline-offset: 4px;
 }
 
-.footer {
-  position: relative;
-  width: min(100% - 3rem, 70rem);
-  margin-inline: auto;
-  padding-block: 1.1rem;
-  border-top: 1px solid rgb(219 205 255 / 20%);
-  color: #b5abc8;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.73rem;
-  text-shadow: 0 1px 6px #070510;
-}
-
 @media (max-width: 34rem) {
   .hero::before {
     background: radial-gradient(ellipse at 60% 46%, rgb(69 42 132 / 42%), transparent 72%);
   }
 
-  .shell,
-  .footer {
+  .shell {
     width: calc(100% - 2.5rem);
   }
 
