@@ -20,8 +20,16 @@
   line-height: 1;
 }
 
-.intro {
+.introRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
   margin-block: 0.85rem 2.25rem;
+}
+
+.intro {
   color: #d2cade;
   font-size: clamp(1.05rem, 2vw, 1.3rem);
   line-height: 1.5;
@@ -42,6 +50,7 @@
   border-radius: 1rem;
   background: rgb(13 10 26 / 94%);
   box-shadow: 0 12px 38px rgb(5 3 18 / 25%);
+  scroll-margin-top: 1.5rem;
 }
 
 .screenshot {

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Maximize2 } from "lucide-react";
 import { projects } from "@/app/personal-info/projects";
 import styles from "./Projects.module.css";
 
@@ -8,14 +8,19 @@ export default function Projects() {
     <section id="projects" aria-labelledby="projects-title" className={styles.section}>
       <div className={styles.layout}>
         <h2 id="projects-title" className={styles.title}>Projects</h2>
-        <p className={styles.intro}>Websites I’ve worked on, including projects with Veltio.</p>
+        <div className={styles.introRow}>
+          <p className={styles.intro}>Websites I’ve worked on, including projects with Veltio.</p>
+          <a className={styles.visit} href="#experience">
+            Experience <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </div>
 
         <ul className={styles.grid}>
           {projects.map(({ name, url, description, screenshot, preview }) => {
             const image = screenshot && `/images/projects/${screenshot}.jpg`;
 
             return (
-              <li key={name} className={styles.card}>
+              <li key={name} id={screenshot && `project-${screenshot}`} className={styles.card}>
                 {image && (
                   <a
                     href={image}
