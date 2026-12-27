@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Billy Joe Menguito | Full-Stack Web Developer",
-  description: "Portfolio of Billy Joe Menguito, a full-stack web developer. Explore Harvest Assistant, technical skills, and hands-on IT infrastructure experience.",
+  description: "Portfolio of Billy Joe Menguito, a full-stack web developer.",
 };
 
 export default function RootLayout({ children }) {
