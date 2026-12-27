@@ -5,6 +5,7 @@ import Footer from "@/components/footer/Footer";
 import Hero from "@/components/hero-page";
 import Navbar from "@/components/navbar/Navbar";
 import Projects from "@/components/projects/Projects";
+import SectionReveal from "@/components/section-reveal/SectionReveal";
 import Stars from "@/components/star/star";
 
 export default function Home() {
@@ -12,7 +13,7 @@ export default function Home() {
     <div className="relative min-h-screen overflow-hidden bg-black">
       <Stars count={200} largeCount={50} />
       <Navbar />
-      <div className="relative z-10">
+      <SectionReveal>
         <main>
           <Hero />
           <About />
@@ -21,7 +22,7 @@ export default function Home() {
           <Contact />
         </main>
         <Footer />
-      </div>
+      </SectionReveal>
     </div>
   );
 }

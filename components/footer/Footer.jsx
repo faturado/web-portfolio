@@ -6,7 +6,7 @@ import styles from "./Footer.module.css";
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-section-reveal>
         <div className={styles.identity}>
           <span className={styles.mark} aria-hidden="true">{personalInfo.initial}</span>
           <div>

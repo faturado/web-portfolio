@@ -19,7 +19,7 @@ const tools = [
 export default function About() {
   return (
     <section id="about" tabIndex={-1} aria-labelledby="about-title" className={styles.section}>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-section-reveal>
         <div className={styles.copy}>
           <h2 id="about-title" className={styles.title}>About <span>Me</span></h2>
           <p className={styles.lead}>

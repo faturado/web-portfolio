@@ -26,7 +26,7 @@ const areas = [
 export default function Experience() {
   return (
     <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className={styles.section}>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-section-reveal>
         <div className={styles.header}>
           <h2 id="experience-title" className={styles.title}>Experience</h2>
           <div className={styles.summary}>

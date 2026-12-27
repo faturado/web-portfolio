@@ -18,7 +18,7 @@ export default function Hero() {
     <section id="home" tabIndex={-1} className={styles.hero} aria-labelledby="intro-name">
       <ConstellationStars starCount={80} />
 
-      <div className={styles.shell}>
+      <div className={styles.shell} data-section-reveal>
         <div className={styles.intro}>
           <p className={styles.role}>{personalInfo.title}</p>
           <h1 className={styles.name} id="intro-name">
