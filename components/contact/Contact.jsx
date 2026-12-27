@@ -20,7 +20,7 @@ const profiles = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className={styles.section}>
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className={styles.section}>
       <div className={styles.layout}>
         <h2 id="contact-title" className={styles.title}>Contact</h2>
         <p className={styles.intro}>Have a website project in mind? Tell me what you’re building.</p>

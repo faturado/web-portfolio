@@ -233,6 +233,11 @@ body {
 }
 
 @layer base {
+  html {
+    --portfolio-nav-offset: 5.5rem;
+    scroll-padding-top: var(--portfolio-nav-offset);
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

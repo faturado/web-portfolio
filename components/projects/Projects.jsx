@@ -5,7 +5,7 @@ import styles from "./Projects.module.css";
 
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className={styles.section}>
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className={styles.section}>
       <div className={styles.layout}>
         <h2 id="projects-title" className={styles.title}>Projects</h2>
         <div className={styles.introRow}>

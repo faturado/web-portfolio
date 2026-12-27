@@ -15,7 +15,7 @@ export default function Hero() {
   const givenName = nameParts.join(" ");
 
   return (
-    <section className={styles.hero} aria-labelledby="intro-name">
+    <section id="home" tabIndex={-1} className={styles.hero} aria-labelledby="intro-name">
       <ConstellationStars starCount={80} />
 
       <div className={styles.shell}>
