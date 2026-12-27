@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/app/personal-info/personal-info";
-import { footerInfo, socialLinks } from "@/app/personal-info/links";
+import { socialLinks } from "@/app/personal-info/links";
 import ConstellationStars from "@/components/star/constellation-star";
 import styles from "./hero-page.module.css";
 
@@ -49,7 +49,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <footer className={styles.footer}>© {footerInfo.year} {personalInfo.name}</footer>
+        <div className={styles.sectionLink}>
+          <a href="#about">
+            About Me <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

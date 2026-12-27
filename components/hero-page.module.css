@@ -112,7 +112,35 @@
   background: #211737;
 }
 
+.sectionLink {
+  padding-block: 0.45rem;
+  border-top: 1px solid rgb(219 205 255 / 20%);
+}
+
+.sectionLink a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: #cebeff;
+  font-size: 0.85rem;
+  font-weight: 550;
+  pointer-events: auto;
+}
+
+.sectionLink a:hover {
+  color: #f5efff;
+}
+
+.sectionLink a:focus-visible {
+  outline: 2px solid #e3d9ff;
+  outline-offset: 4px;
+}
+
 .footer {
+  position: relative;
+  width: min(100% - 3rem, 70rem);
+  margin-inline: auto;
   padding-block: 1.1rem;
   border-top: 1px solid rgb(219 205 255 / 20%);
   color: #b5abc8;
@@ -126,7 +154,8 @@
     background: radial-gradient(ellipse at 60% 46%, rgb(69 42 132 / 42%), transparent 72%);
   }
 
-  .shell {
+  .shell,
+  .footer {
     width: calc(100% - 2.5rem);
   }
 

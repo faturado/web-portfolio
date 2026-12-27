@@ -1,0 +1,107 @@
+.section {
+  position: relative;
+  color: #f5f3ff;
+  font-family: var(--font-geist-sans), sans-serif;
+  background:
+    radial-gradient(ellipse at 77% 50%, rgb(111 76 207 / 18%), transparent 60%),
+    radial-gradient(ellipse at 26% 52%, rgb(6 5 17 / 88%), transparent 70%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  width: min(100% - 3rem, 70rem);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.title {
+  margin-bottom: 1.25rem;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.title span {
+  color: #ccbafe;
+}
+
+.lead {
+  max-width: 29ch;
+  color: #ede7fa;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.bio {
+  max-width: 47ch;
+  margin-top: 1rem;
+  color: #d2cade;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.toolsTitle {
+  margin-block: 2rem 0.85rem;
+  color: #cebeff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 29rem;
+}
+
+.tools li {
+  border: 1px solid rgb(219 205 255 / 23%);
+  border-radius: 0.55rem;
+  padding: 0.35rem 0.7rem;
+  background-color: rgb(13 10 26 / 85%);
+  color: #e9e1f6;
+  font-size: 0.85rem;
+}
+
+.portrait {
+  grid-column: 2;
+  grid-row: 1;
+  width: min(100%, 22.5rem);
+  height: auto;
+  justify-self: center;
+  border: 1px solid rgb(219 205 255 / 30%);
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 52% 32%, #62518b, #221737 72%, #110d22);
+  box-shadow: 0 20px 65px rgb(5 3 18 / 45%);
+}
+
+@media (max-width: 46rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .portrait {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 34rem) {
+  .layout {
+    width: calc(100% - 2.5rem);
+  }
+}

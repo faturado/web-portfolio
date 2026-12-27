@@ -1,13 +1,21 @@
+import About from "@/components/about/About";
 import Hero from "@/components/hero-page";
 import Stars from "@/components/star/star";
+import { footerInfo } from "@/app/personal-info/links";
+import { personalInfo } from "@/app/personal-info/personal-info";
+import styles from "@/components/hero-page.module.css";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black">
+    <div className="relative min-h-screen overflow-hidden bg-black">
       <Stars count={200} largeCount={50} />
       <div className="relative z-10">
-        <Hero />
+        <main>
+          <Hero />
+          <About />
+        </main>
+        <footer className={styles.footer}>© {footerInfo.year} {personalInfo.name}</footer>
       </div>
-    </main>
+    </div>
   );
 }
