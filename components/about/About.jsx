@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import portrait from "@/public/images/profile1.png";
 import { personalInfo } from "@/app/personal-info/personal-info";
 import styles from "./About.module.css";
@@ -34,6 +35,9 @@ export default function About() {
           <ul className={styles.tools}>
             {tools.map((tool) => <li key={tool}>{tool}</li>)}
           </ul>
+          <a href="#projects" className={styles.projectsLink}>
+            View projects <ArrowDown size={16} aria-hidden="true" />
+          </a>
         </div>
 
         <Image

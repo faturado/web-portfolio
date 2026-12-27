@@ -1,5 +1,6 @@
 import About from "@/components/about/About";
 import Hero from "@/components/hero-page";
+import Projects from "@/components/projects/Projects";
 import Stars from "@/components/star/star";
 import { footerInfo } from "@/app/personal-info/links";
 import { personalInfo } from "@/app/personal-info/personal-info";
@@ -13,6 +14,7 @@ export default function Home() {
         <main>
           <Hero />
           <About />
+          <Projects />
         </main>
         <footer className={styles.footer}>© {footerInfo.year} {personalInfo.name}</footer>
       </div>

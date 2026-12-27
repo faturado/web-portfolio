@@ -75,6 +75,26 @@
   font-size: 0.85rem;
 }
 
+.projectsLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: #cebeff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.projectsLink:hover {
+  color: #f5efff;
+}
+
+.projectsLink:focus-visible {
+  outline: 2px solid #e3d9ff;
+  outline-offset: 4px;
+}
+
 .portrait {
   grid-column: 2;
   grid-row: 1;

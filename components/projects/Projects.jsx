@@ -1,0 +1,62 @@
+import Image from "next/image";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { projects } from "@/app/personal-info/projects";
+import styles from "./Projects.module.css";
+
+export default function Projects() {
+  return (
+    <section id="projects" aria-labelledby="projects-title" className={styles.section}>
+      <div className={styles.layout}>
+        <h2 id="projects-title" className={styles.title}>Projects</h2>
+        <p className={styles.intro}>Websites I worked on with Veltio.</p>
+
+        <ul className={styles.grid}>
+          {projects.map(({ name, url, description, screenshot, preview }) => {
+            const image = screenshot && `/images/projects/${screenshot}.jpg`;
+
+            return (
+              <li key={name} className={styles.card}>
+                {image && (
+                  <a
+                    href={image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.screenshot}
+                    aria-label={`Open the ${name} homepage screenshot in a new tab`}
+                  >
+                    <Image
+                      src={image}
+                      alt={`${name} homepage`}
+                      fill
+                      sizes="(min-width: 75rem) 550px, (min-width: 46rem) 48vw, calc(100vw - 2.5rem)"
+                    />
+                    <span className={styles.expand} aria-hidden="true">
+                      <Maximize2 size={17} />
+                    </span>
+                  </a>
+                )}
+
+                <div className={styles.details}>
+                  <h3>{name}</h3>
+                  {preview && <span className={styles.preview}>Public preview</span>}
+                  <p>{description}</p>
+                  {url && (
+                    <a
+                      className={styles.visit}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${preview ? "Open the public preview of" : "Visit"} ${name}`}
+                    >
+                      {preview ? "Open preview" : "Visit website"} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

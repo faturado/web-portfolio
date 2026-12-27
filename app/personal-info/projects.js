@@ -1,0 +1,80 @@
+export const projects = [
+  {
+    name: "Veltio",
+    url: "https://www.getveltio.com/",
+    description: "Marketing website for local service businesses.",
+    screenshot: "veltio",
+  },
+  {
+    name: "Ichiban Parts",
+    url: "https://ichibanparts.com/",
+    description: "Canadian online shop for Japanese performance auto parts.",
+    screenshot: "ichiban-parts",
+  },
+  {
+    name: "Magnetite Canada",
+    url: "https://www.magnetitecanada.com/",
+    description: "Window retrofit products and solutions for homes and buildings.",
+    screenshot: "magnetite-canada",
+  },
+  {
+    name: "Durham Autohaus",
+    url: "https://durhamautohaus.com/",
+    description: "Vehicle protection, detailing, and automotive security services.",
+    screenshot: "durham-autohaus",
+  },
+  {
+    name: "Magnetite FM",
+    url: "https://magnetitefm.com/",
+    description: "Facility maintenance for commercial and industrial properties.",
+    screenshot: "magnetite-fm",
+  },
+  {
+    name: "Sean Carlino Golf",
+    url: "https://seancarlinogolf.com/",
+    description: "Golf lessons, coaching, and junior camps in the Oakville area.",
+    screenshot: "sean-carlino-golf",
+  },
+  {
+    name: "Toronto Remodels",
+    url: "https://www.torontoremodels.com/",
+    description: "Kitchen and bathroom renovations for Toronto-area condos.",
+    screenshot: "toronto-remodels",
+  },
+  {
+    name: "GJ MacRae Foundation Repair",
+    url: "https://wetbasements.com/",
+    description: "Basement waterproofing and foundation repair in the GTA.",
+    screenshot: "wet-basements",
+  },
+  {
+    name: "Cake Pops",
+    url: "https://cake-pops.ca/",
+    description: "Custom cake pops and cakes for events and corporate gifting.",
+    screenshot: "cake-pops",
+  },
+  {
+    name: "Dr. Julia Grundy",
+    url: "https://moccasin-magpie-490158.hostingersite.com/",
+    description: "Chiropractic care, movement classes, and wellness programs.",
+    screenshot: "dr-julia",
+    preview: true,
+  },
+  {
+    name: "Veltio Waterproofing",
+    url: "https://staging.getveltio.com/",
+    description: "A lead generation landing page for waterproofing contractors.",
+    screenshot: "veltio-staging",
+    preview: true,
+  },
+  {
+    name: "Vacuum Specialists",
+    url: "https://vacuumspecialists.com/",
+    description: "Online store for vacuums, cleaning supplies, and repair services.",
+    screenshot: "vacuum-specialists",
+  },
+  {
+    name: "Bespoke",
+    description: "Public preview unavailable.",
+  },
+];
