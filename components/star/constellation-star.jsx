@@ -40,7 +40,7 @@ const ConstellationStars = ({ starCount = 80 }) => {
     const handleMouseEnter = () => setIsMouseInside(true);
     const handleMouseLeave = () => setIsMouseInside(false);
 
-    const container = containerRef.current;
+    const container = containerRef.current?.parentElement;
     if (container) {
       container.addEventListener("mousemove", handleMouseMove);
       container.addEventListener("mouseenter", handleMouseEnter);
@@ -102,6 +102,7 @@ const ConstellationStars = ({ starCount = 80 }) => {
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full overflow-hidden"
     >
       {/* SVG for constellation lines */}

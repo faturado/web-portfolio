@@ -1,61 +1,56 @@
-"use client";
-import React from "react";
-import { Github, Mail, Linkedin } from "lucide-react";
-import {
-  heroGreetings,
-  personalInfo,
-} from "../app/personal-info/personal-info";
-import { socialLinks, footerInfo } from "@/app/personal-info/links";
+import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { personalInfo } from "@/app/personal-info/personal-info";
+import { footerInfo, socialLinks } from "@/app/personal-info/links";
 import ConstellationStars from "@/components/star/constellation-star";
+import styles from "./hero-page.module.css";
 
-const Hero = () => {
-  // Icon mapping
-  const iconMap = {
-    Github: Github,
-    Mail: Mail,
-    Linkedin: Linkedin,
-  };
+const profiles = [
+  { profile: socialLinks.github, label: "GitHub", Icon: Github },
+  { profile: socialLinks.linkedin, label: "LinkedIn", Icon: Linkedin },
+];
+
+export default function Hero() {
+  const nameParts = personalInfo.name.split(" ");
+  const surname = nameParts.pop();
+  const givenName = nameParts.join(" ");
 
   return (
-    <div className="w-screen h-screen relative flex items-center justify-center overflow-hidden">
-      {/* Interactive Constellation Background */}
+    <section className={styles.hero} aria-labelledby="intro-name">
       <ConstellationStars starCount={80} />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center justify-center">
-        <h1 className="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
-          {heroGreetings.greeting}
-        </h1>
-        <p className="text-xl md:text-2xl text-white/80 mb-8 drop-shadow-md">
-          {heroGreetings.subtitle}
-        </p>
+      <div className={styles.shell}>
+        <div className={styles.intro}>
+          <p className={styles.role}>{personalInfo.title}</p>
+          <h1 className={styles.name} id="intro-name">
+            {givenName} <span>{surname}</span>
+          </h1>
+          <p className={styles.description}>I build web apps with React and Next.js.</p>
 
-        {/* Social Links */}
-        <div className="flex space-x-6 mb-6">
-          {Object.entries(socialLinks).map(([key, link]) => {
-            const IconComponent = iconMap[link.icon];
-            return (
+          <div className={styles.actions}>
+            <a className={styles.email} href={socialLinks.email.url}>
+              <Mail size={18} aria-hidden="true" />
+              Email me
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+
+            {profiles.map(({ profile, label, Icon }) => (
               <a
-                key={key}
-                href={link.url}
+                className={styles.profile}
+                key={profile.url}
+                href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white hover:text-red-500 transition-colors drop-shadow-md"
-                aria-label={link.label}
               >
-                <IconComponent className="w-8 h-8" />
+                <Icon size={17} aria-hidden="true" />
+                {label}
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        {/* Copyright */}
-        <p className="text-gray-400 text-sm drop-shadow-md">
-          {footerInfo.copyright}
-        </p>
+        <footer className={styles.footer}>© {footerInfo.year} {personalInfo.name}</footer>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}
