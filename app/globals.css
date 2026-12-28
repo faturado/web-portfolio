@@ -238,6 +238,11 @@ body {
     scroll-padding-top: var(--portfolio-nav-offset);
   }
 
+  html:has(dialog[data-project-lightbox][open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

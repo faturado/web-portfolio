@@ -28,7 +28,9 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.screenshot}
-                    aria-label={`Open the ${name} homepage screenshot in a new tab`}
+                    aria-label={`Enlarge the ${name} homepage screenshot`}
+                    aria-haspopup="dialog"
+                    data-project-screenshot={name}
                   >
                     <Image
                       src={image}

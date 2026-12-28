@@ -139,6 +139,85 @@
   outline-offset: 4px;
 }
 
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: min(74rem, calc(100% - 1.5rem));
+  height: fit-content;
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(219 205 255 / 35%);
+  border-radius: 1rem;
+  background: #110d20;
+  box-shadow: 0 20px 70px rgb(5 3 18 / 65%);
+  color: #f5f3ff;
+}
+
+.viewer::backdrop {
+  background: rgb(7 5 16 / 85%);
+  backdrop-filter: blur(5px);
+}
+
+.viewerPanel {
+  padding: clamp(0.6rem, 2vw, 1rem);
+}
+
+.viewerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.viewerHeader h3 {
+  overflow-wrap: anywhere;
+  padding-inline-start: 0.2rem;
+  font-size: clamp(1rem, 2.25vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.viewerClose {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(219 205 255 / 28%);
+  border-radius: 0.6rem;
+  background: #231937;
+  color: #e3d9ff;
+  cursor: pointer;
+}
+
+.viewerClose:hover,
+.viewerClose:active {
+  background: #e4d9ff;
+  color: #1b122e;
+}
+
+.viewerClose:focus-visible {
+  outline: 2px solid #e3d9ff;
+  outline-offset: 2px;
+}
+
+.viewerImage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: max(6rem, calc(100dvh - 7.5rem));
+  overflow: hidden;
+  border: 1px solid rgb(219 205 255 / 16%);
+  border-radius: 0.65rem;
+  background: #090711;
+}
+
+.viewerImage img {
+  object-fit: contain;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translateY(-3px);
