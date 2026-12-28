@@ -51,6 +51,15 @@
   background: rgb(13 10 26 / 94%);
   box-shadow: 0 12px 38px rgb(5 3 18 / 25%);
   scroll-margin-top: 1.5rem;
+  transition:
+    transform 180ms ease-out,
+    border-color 180ms ease-out,
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.card:has(a:focus-visible) {
+  border-color: rgb(204 186 254 / 60%);
 }
 
 .screenshot {
@@ -75,7 +84,6 @@
   color: #e4d9ff;
 }
 
-.screenshot:hover .expand,
 .screenshot:focus-visible .expand {
   background: #e4d9ff;
   color: #1b122e;
@@ -126,13 +134,45 @@
   font-weight: 600;
 }
 
-.visit:hover {
-  color: #f5efff;
-}
-
 .visit:focus-visible {
   outline: 2px solid #e3d9ff;
   outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgb(204 186 254 / 56%);
+    background: rgb(23 16 42 / 96%);
+    box-shadow: 0 16px 42px rgb(111 76 207 / 19%);
+  }
+
+  .screenshot:hover .expand {
+    background: #e4d9ff;
+    color: #1b122e;
+  }
+
+  .visit:hover {
+    color: #f5efff;
+  }
+}
+
+.card[data-pressed] {
+  transform: scale(0.99);
+  border-color: rgb(204 186 254 / 62%);
+  background: rgb(32 22 54 / 98%);
+  transition-duration: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card[data-pressed] {
+    transform: none;
+  }
 }
 
 @media (max-width: 45.99rem) {

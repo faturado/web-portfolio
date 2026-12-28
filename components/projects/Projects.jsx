@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Maximize2 } from "lucide-react";
 import { projects } from "@/app/personal-info/projects";
+import ProjectGrid from "./ProjectGrid";
 import styles from "./Projects.module.css";
 
 export default function Projects() {
@@ -15,12 +16,12 @@ export default function Projects() {
           </a>
         </div>
 
-        <ul className={styles.grid}>
+        <ProjectGrid>
           {projects.map(({ name, url, description, screenshot, preview }) => {
             const image = screenshot && `/images/projects/${screenshot}.jpg`;
 
             return (
-              <li key={name} id={screenshot && `project-${screenshot}`} className={styles.card}>
+              <li key={name} id={screenshot && `project-${screenshot}`} className={styles.card} data-project-card>
                 {image && (
                   <a
                     href={image}
@@ -60,7 +61,7 @@ export default function Projects() {
               </li>
             );
           })}
-        </ul>
+        </ProjectGrid>
       </div>
     </section>
   );
