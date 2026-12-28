@@ -1,10 +1,9 @@
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import ZoomableScreenshot from "./ZoomableScreenshot";
 import styles from "./Projects.module.css";
 
 export default function ScreenshotViewer({ dialog, screenshots, currentIndex, setCurrentIndex, onClose }) {
-  const swipe = useRef(null);
   const screenshot = screenshots[currentIndex];
   const count = screenshots.length;
 
@@ -25,34 +24,13 @@ export default function ScreenshotViewer({ dialog, screenshots, currentIndex, se
     }
   }
 
-  function startSwipe(event) {
-    swipe.current = event.pointerType === "touch" && event.isPrimary
-      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
-      : null;
-  }
-
-  function finishSwipe(event) {
-    const start = swipe.current;
-    swipe.current = null;
-    if (!start || start.id !== event.pointerId) return;
-
-    const x = event.clientX - start.x;
-    const y = event.clientY - start.y;
-    if (Math.abs(x) >= 45 && Math.abs(x) > Math.abs(y) * 1.3) {
-      move(x < 0 ? 1 : -1);
-    }
-  }
-
   return (
     <dialog
       ref={dialog}
       className={styles.viewer}
       aria-labelledby="project-screenshot-title"
       data-project-lightbox
-      onClose={() => {
-        swipe.current = null;
-        onClose();
-      }}
+      onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
@@ -68,21 +46,7 @@ export default function ScreenshotViewer({ dialog, screenshots, currentIndex, se
               </button>
             </form>
           </div>
-          <div
-            className={styles.viewerImage}
-            onPointerDown={startSwipe}
-            onPointerUp={finishSwipe}
-            onPointerCancel={() => { swipe.current = null; }}
-          >
-            <Image
-              src={screenshot.url}
-              alt={`${screenshot.name} homepage screenshot`}
-              fill
-              unoptimized
-              loading="eager"
-              draggable={false}
-            />
-          </div>
+          <ZoomableScreenshot key={screenshot.id} screenshot={screenshot} onSwipe={move} />
           {count > 1 && (
             <div className={styles.viewerControls}>
               <button type="button" className={styles.viewerStep} onClick={() => move(-1)}>

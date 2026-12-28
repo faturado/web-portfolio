@@ -221,16 +221,47 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: max(6rem, calc(100dvh - 10.5rem));
+  max-height: max(6rem, calc(100dvh - 14rem));
   overflow: hidden;
   border: 1px solid rgb(219 205 255 / 16%);
   border-radius: 0.65rem;
   background: #090711;
-  touch-action: pan-y pinch-zoom;
+  touch-action: none;
 }
 
 .viewerImage img {
   object-fit: contain;
+  user-select: none;
+}
+
+.viewerImage[data-zoomed="true"] {
+  cursor: grab;
+}
+
+.viewerImage[data-zoomed="true"]:active {
+  cursor: grabbing;
+}
+
+.viewerImage:focus-visible {
+  outline: 2px solid #e3d9ff;
+  outline-offset: 2px;
+}
+
+.viewerZoom {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.viewerZoom .viewerStep {
+  min-width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewerZoom button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .viewerControls {
@@ -258,8 +289,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .viewerClose:hover,
-  .viewerStep:hover {
+  .viewerClose:hover:enabled,
+  .viewerStep:hover:enabled {
     background: #e4d9ff;
     color: #1b122e;
   }
