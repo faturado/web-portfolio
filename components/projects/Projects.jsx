@@ -4,6 +4,15 @@ import { projects } from "@/app/personal-info/projects";
 import ProjectGrid from "./ProjectGrid";
 import styles from "./Projects.module.css";
 
+const gallery = projects.map((project) => ({
+  ...project,
+  image: project.screenshot && `/images/projects/${project.screenshot}.jpg`,
+}));
+
+const screenshots = gallery.flatMap(({ screenshot, name, image }) =>
+  image ? [{ id: screenshot, name, url: image }] : [],
+);
+
 export default function Projects() {
   return (
     <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className={styles.section}>
@@ -16,53 +25,49 @@ export default function Projects() {
           </a>
         </div>
 
-        <ProjectGrid>
-          {projects.map(({ name, url, description, screenshot, preview }) => {
-            const image = screenshot && `/images/projects/${screenshot}.jpg`;
+        <ProjectGrid screenshots={screenshots}>
+          {gallery.map(({ name, url, description, screenshot, preview, image }) => (
+            <li key={name} id={screenshot && `project-${screenshot}`} className={styles.card} data-project-card>
+              {image && (
+                <a
+                  href={image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.screenshot}
+                  aria-label={`Enlarge the ${name} homepage screenshot`}
+                  aria-haspopup="dialog"
+                  data-project-screenshot={screenshot}
+                >
+                  <Image
+                    src={image}
+                    alt={`${name} homepage`}
+                    fill
+                    sizes="(min-width: 75rem) 550px, (min-width: 46rem) 48vw, calc(100vw - 2.5rem)"
+                  />
+                  <span className={styles.expand} aria-hidden="true">
+                    <Maximize2 size={17} />
+                  </span>
+                </a>
+              )}
 
-            return (
-              <li key={name} id={screenshot && `project-${screenshot}`} className={styles.card} data-project-card>
-                {image && (
+              <div className={styles.details}>
+                <h3>{name}</h3>
+                {preview && <span className={styles.preview}>Public preview</span>}
+                <p>{description}</p>
+                {url && (
                   <a
-                    href={image}
+                    className={styles.visit}
+                    href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.screenshot}
-                    aria-label={`Enlarge the ${name} homepage screenshot`}
-                    aria-haspopup="dialog"
-                    data-project-screenshot={name}
+                    aria-label={`${preview ? "Open the public preview of" : "Visit"} ${name}`}
                   >
-                    <Image
-                      src={image}
-                      alt={`${name} homepage`}
-                      fill
-                      sizes="(min-width: 75rem) 550px, (min-width: 46rem) 48vw, calc(100vw - 2.5rem)"
-                    />
-                    <span className={styles.expand} aria-hidden="true">
-                      <Maximize2 size={17} />
-                    </span>
+                    {preview ? "Open preview" : "Visit website"} <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
-
-                <div className={styles.details}>
-                  <h3>{name}</h3>
-                  {preview && <span className={styles.preview}>Public preview</span>}
-                  <p>{description}</p>
-                  {url && (
-                    <a
-                      className={styles.visit}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${preview ? "Open the public preview of" : "Visit"} ${name}`}
-                    >
-                      {preview ? "Open preview" : "Visit website"} <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ProjectGrid>
       </div>
     </section>

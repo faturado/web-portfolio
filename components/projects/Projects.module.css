@@ -181,11 +181,12 @@
   letter-spacing: -0.035em;
 }
 
-.viewerClose {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
+.viewerClose,
+.viewerStep {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgb(219 205 255 / 28%);
   border-radius: 0.6rem;
   background: #231937;
@@ -193,32 +194,76 @@
   cursor: pointer;
 }
 
-.viewerClose:hover,
-.viewerClose:active {
+.viewerClose {
+  width: 2.75rem;
+}
+
+.viewerStep {
+  gap: 0.25rem;
+  padding-inline: clamp(0.5rem, 1.5vw, 0.8rem);
+  font-size: 0.85rem;
+  font-weight: 550;
+}
+
+.viewerClose:active,
+.viewerStep:active {
   background: #e4d9ff;
   color: #1b122e;
 }
 
-.viewerClose:focus-visible {
+.viewerClose:focus-visible,
+.viewerStep:focus-visible {
   outline: 2px solid #e3d9ff;
   outline-offset: 2px;
 }
 
 .viewerImage {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: max(6rem, calc(100dvh - 7.5rem));
+  max-height: max(6rem, calc(100dvh - 10.5rem));
   overflow: hidden;
   border: 1px solid rgb(219 205 255 / 16%);
   border-radius: 0.65rem;
   background: #090711;
+  touch-action: pan-y pinch-zoom;
 }
 
 .viewerImage img {
   object-fit: contain;
 }
 
+.viewerControls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.viewerStep:first-child {
+  justify-self: start;
+}
+
+.viewerStep:last-child {
+  justify-self: end;
+}
+
+.viewerCount {
+  color: #d2cade;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
 @media (hover: hover) and (pointer: fine) {
+  .viewerClose:hover,
+  .viewerStep:hover {
+    background: #e4d9ff;
+    color: #1b122e;
+  }
+
   .card:hover {
     transform: translateY(-3px);
     border-color: rgb(204 186 254 / 56%);
